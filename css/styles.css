@@ -1,0 +1,410 @@
+
+:root {
+  --color-acento: #47cfac; /* Verde menta (tomado del diseño del profesor) */
+  --color-acento-hover: #3dbaa2;
+  --color-texto-oscuro: #333333; /* Gris oscuro para letras */
+  --color-texto-claro: #ffffff;
+  --color-fondo-caja: rgba(
+    255,
+    255,
+    255,
+    0.65
+  ); /*transparencia */
+  --color-borde-ligero: #eeeeee;
+}
+
+/* --- Reseteo Básico y Fuentes --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  color: var(--color-texto-oscuro);
+  line-height: 1.6;
+  
+  /* FONDO PREDETERMINADO: El Joven Manos de Tijera */
+  /* Se aplica a blog.html y perfil.html */
+  background-image: url('../assets/img/manos-de-tijera.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /*Mantiene el fondo quieto */
+}
+
+/* Fondo Genérico para Detalle de Blog */
+body.fondo-generico {
+  background-image: url('../assets/img/fondo-generico.jpg');
+  
+}
+
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-texto-oscuro);
+  margin-bottom: 15px;
+}
+
+p {
+  color: #555; 
+  margin-bottom: 15px;
+}
+
+a {
+  text-decoration: none;
+  color: var(--color-acento);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.grid-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* --- 1. Header y Nav --- */
+header, footer {
+  width: 100%;
+  background-color: var(--color-fondo-caja);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.header-icons-container {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-borde-ligero);
+}
+
+.header-icons-container .icons {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.header-icons-container .icons a {
+  margin-left: 15px;
+}
+
+.header-icons-container .icons span {
+  color: var(--color-texto-oscuro);
+  font-size: 20px;
+  transition: color 0.3s ease;
+}
+
+.header-icons-container .icons span:hover {
+  color: var(--color-acento);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 15px 20px;
+}
+
+.nav-logo-container img {
+  max-width: 100px; 
+}
+
+
+.profile-link a {
+  color: var(--color-texto-oscuro);
+  font-weight: bold;
+  font-size: 1.5rem; 
+  transition: color 0.3s ease;
+}
+
+.profile-link a:hover {
+  color: var(--color-acento);
+}
+
+
+body.home {
+  background-image: none;
+  background-color: #f4f4f4;
+}
+
+.home-hero {
+  height: 90vh; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  color: var(--color-texto-claro);
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                    url('../assets/img/home-hero-cine.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.home-hero-content h1 {
+  font-size: 3.5rem;
+  color: var(--color-texto-claro);
+  margin-bottom: 20px;
+}
+
+.home-hero-content p {
+  font-size: 1.5rem;
+  color: var(--color-texto-claro);
+  margin-bottom: 30px;
+}
+
+.home-hero-content .blogs-button {
+  background-color: var(--color-acento);
+  color: var(--color-texto-claro);
+  font-size: 1.2rem;
+  padding: 15px 30px;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+.home-hero-content .blogs-button:hover {
+  background-color: var(--color-acento-hover);
+  transform: scale(1.05);
+}
+
+body.home header {
+  background-color: transparent;
+  box-shadow: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+body.home .header-icons-container {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+body.home .header-icons-container .icons span,
+body.home .profile-link a {
+  color: var(--color-texto-claro);
+  font-size: 1.5rem; /* Aumentado */
+}
+body.home .nav-logo-container .logo-blanco { display: block; }
+body.home .nav-logo-container .logo-negro { display: none; }
+
+.nav-logo-container .logo-blanco { display: none; }
+
+
+/* ---  Main Content (Noticias y Posts) --- */
+.blogs-main {
+  padding-top: 40px;
+}
+
+.blogs-news-container,
+.blogs-posts-container,
+.detalle-blog-contenido,
+.perfil-contenido {
+  background-color: var(--color-fondo-caja);
+  border-radius: 8px;
+  padding: 30px;
+  margin-top: 40px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+body.home .blogs-news-container,
+body.home .blogs-posts-container {
+  background-color: #ffffff;
+  margin-top: 0;
+  padding-top: 50px;
+  border-radius: 0;
+}
+
+.blogs-main-new {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.blogs-main-new h3 {
+  grid-column: 1 / -1;
+  font-size: 2rem;
+  color: var(--color-texto-oscuro);
+  border-bottom: 2px solid var(--color-acento);
+  padding-bottom: 10px;
+}
+
+.blogs-news-img-container img {
+  border-radius: 8px;
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.blogs-news-info-container h2 {
+  font-size: 2rem;
+}
+
+/* Botón "Leer más" (Transparente) */
+.blogs-button {
+  display: inline-block;
+  background-color: transparent;
+  color: var(--color-acento);
+  padding: 8px 20px;
+  font-weight: bold;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  border: 1px solid var(--color-acento);
+}
+
+.blogs-button:hover {
+  background-color: var(--color-acento);
+  color: var(--color-texto-claro);
+}
+
+
+.blogs-button-solid {
+  display: inline-block;
+  background-color: var(--color-acento);
+  color: var(--color-texto-claro); 
+  padding: 8px 20px;
+  font-weight: bold;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  border: 1px solid var(--color-acento);
+}
+
+.blogs-button-solid:hover {
+  background-color: var(--color-acento-hover);
+  border-color: var(--color-acento-hover);
+}
+
+
+/* Sección "Últimos Blogposts" */
+.blogs-posts-container h3 {
+  grid-column: 1 / -1;
+  font-size: 2rem;
+  color: var(--color-texto-oscuro);
+  border-bottom: 2px solid var(--color-acento);
+  padding-bottom: 10px;
+  text-align: left;
+  margin-bottom: 40px;
+}
+
+.blogs-posts-container .grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.post-container {
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid var(--color-borde-ligero);
+}
+
+.post-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.post-container img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.post-container p:first-of-type {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: var(--color-texto-oscuro);
+  padding: 20px 20px 10px 20px;
+}
+
+.post-container p:nth-of-type(2) {
+  padding: 0 20px 20px 20px;
+  color: #555;
+}
+
+.post-container .blogs-button {
+  margin: 0 0 20px 20px;
+}
+
+/* ---  Detalle-Blog --- */
+.detalle-blog-header {
+  height: 450px;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  border-radius: 8px;
+  margin-bottom: 30px;
+}
+
+.detalle-blog-contenido {
+  max-width: 900px;
+  margin: 40px auto;
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+/* --- MODIFICADO: Título movido aquí --- */
+.detalle-blog-contenido h1 {
+  font-size: 2.8rem;
+  text-align: center; /* Centrado */
+  margin-bottom: 30px; /* Más espacio abajo */
+  border-bottom: 2px solid var(--color-acento);
+  padding-bottom: 15px;
+}
+
+.detalle-blog-contenido p {
+  color: #333;
+  margin-bottom: 25px;
+}
+
+.detalle-blog-contenido h3 {
+  color: var(--color-texto-oscuro);
+  font-size: 1.8rem;
+  margin-top: 30px;
+}
+
+
+/* --- Perfil --- */
+.perfil-contenido {
+  max-width: 900px;
+  margin: 40px auto;
+  text-align: center;
+}
+
+/* --- MODIFICADO: Título movido aquí --- */
+.perfil-contenido h1 {
+  font-size: 2.8rem;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.perfil-contenido .subtitulo-perfil {
+  font-size: 1.3rem;
+  color: #555;
+  margin-bottom: 30px;
+  border-bottom: 2px solid var(--color-acento);
+  padding-bottom: 15px;
+}
+
+.perfil-contenido img.perfil-pic {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 20px;
+  border: 5px solid var(--color-acento);
+}
+
+/* --- Footer --- */
+footer {
+  text-align: center;
+  padding: 30px 0;
+  color: var(--color-texto-oscuro);
+  margin-top: 40px;
+}
